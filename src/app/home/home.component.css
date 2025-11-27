@@ -1,0 +1,190 @@
+ .home-section {
+      padding: 4rem 2rem;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .home-content {
+      display: grid;
+      grid-template-columns: 2fr 4fr;
+      gap: 8rem;
+      align-items: center;
+    }
+
+    .profile-image {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .profile-container {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .profile-container:hover .profile-image {
+      transform: rotateY(180deg);
+    }
+
+    .profile-container:hover .logo-overlay {
+      opacity: 1;
+      transform: rotateY(0deg);
+    }
+
+    .profile-image {
+      transition: transform 0.8s ease-in-out;
+      transform-style: preserve-3d;
+    }
+
+    .profile-image img {
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.784);
+      backface-visibility: hidden;
+    }
+
+    .logo-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform: rotateY(-180deg);
+      transition: all 0.8s ease-in-out;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+    }
+
+    .logo-overlay .logo-circle {
+      width: 600px;
+      height: 600px;
+      background-color: #45703c;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 12rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+      letter-spacing: 0.2rem;
+    }
+
+    .intro-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .main-title {
+      font-size: 4rem;
+      font-weight: bold;
+      color: #1a1a1a;
+      margin: 0;
+    }
+
+    .subtitle {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #45703c;
+      margin: 0;
+    }
+
+    .description {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #555;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .btn {
+      padding: 1.5rem 4rem;
+      border-radius: 35px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: #45703c;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #45703c;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(10, 88, 80, 0.3);
+    }
+
+    .btn-secondary {
+      background-color: rgb(192 216 193 / 41%);
+      color: #45703c;
+      border:0.3px solid #45703c !important;
+    }
+
+    .btn-secondary:hover {
+      background-color: #8fb3a8;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(192, 216, 193, 0.249);
+    }
+
+    @media (max-width: 968px) {
+      .home-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .profile-image img,
+      .logo-overlay .logo-circle {
+        width: 300px;
+        height: 300px;
+      }
+
+      .logo-overlay .logo-circle {
+        font-size: 3rem;
+      }
+
+      .main-title {
+        font-size: 3rem;
+      }
+
+      .subtitle {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .profile-image img,
+      .logo-overlay .logo-circle {
+        width: 250px;
+        height: 250px;
+      }
+
+      .logo-overlay .logo-circle {
+        font-size: 2.5rem;
+      }
+
+      .main-title {
+        font-size: 2.5rem;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+    }
