@@ -4,4 +4,14 @@
       <router-outlet/>
       </main>
       <app-footer></app-footer>
+      <button
+        class="scroll-toggle"
+        type="button"
+        (click)="toggleScroll()"
+        [class.scroll-toggle-up]="isNearBottom"
+        [attr.aria-label]="isNearBottom ? 'Scroll to top' : 'Scroll to bottom'"
+        [attr.title]="isNearBottom ? 'Scroll to top' : 'Scroll to bottom'"
+      >
+        <span aria-hidden="true"></span>
+      </button>
     </div>

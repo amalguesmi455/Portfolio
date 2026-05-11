@@ -1,158 +1,79 @@
 <section class="resume-section">
-      <div class="resume-container">
-        
-        <!-- Header Card -->
-        <div class="header-card">
-          <div class="profile-avatar">
-            <div class="avatar-circle">
-              <span class="avatar-initials">{{ profile.initials }}</span>
-            </div>
-          </div>
-          <div class="profile-info">
-            <h1 class="profile-name">{{ profile.name }}</h1>
-            <p class="profile-title">{{ profile.title }}</p>
-            <p class="profile-description">{{ profile.description }}</p>
-            
-            <div class="interests-container">
-              <span class="interests-label">Interests</span>
-              <div class="interests-list">
-                <span *ngFor="let interest of interests" class="interest-badge">
-                  <span class="interest-icon">{{ interest.icon }}</span>
-                  {{ interest.label }}
-                </span>
-              </div>
-            </div>
-          </div>
+  <div class="resume-hero">
+    <div>
+      <p class="section-kicker">Resume</p>
+      <h1>{{ profile.name }}</h1>
+      <p>{{ profile.description }}</p>
+    </div>
+    <div class="identity-card">
+      <span>{{ profile.initials }}</span>
+      <strong>{{ profile.title }}</strong>
+      <small>{{ profile.location }}</small>
+    </div>
+  </div>
+
+  <div class="resume-grid">
+    <main class="timeline">
+      <h2>Experience</h2>
+      <article *ngFor="let exp of experience" class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span>{{ exp.period }}</span>
+          <span>{{ exp.company }}</span>
         </div>
+        <h3>{{ exp.title }}</h3>
+        <ul>
+          <li *ngFor="let achievement of exp.achievements">{{ achievement }}</li>
+        </ul>
+        <p class="tech-line">{{ exp.technologies }}</p>
+      </article>
+    </main>
 
-        <!-- Two Column Layout -->
-        <div class="content-grid">
-          
-          <!-- Left Column -->
-          <div class="left-column">
-            
-            <!-- Experience Section -->
-            <div class="section-card" *ngFor="let exp of experience">
-              <div class="card-header">
-                <div>
-                  <h3 class="card-title">{{ exp.title }}</h3>
-                  <p class="card-subtitle">{{ exp.company }}</p>
-                </div>
-                <span class="period-badge">{{ exp.period }}</span>
-              </div>
-              <ul class="achievement-list">
-                <li *ngFor="let achievement of exp.achievements">{{ achievement }}</li>
-              </ul>
-              <div class="tech-tags">
-                <span class="tech-label">Technologies:</span>
-                <span class="tech-text">{{ exp.technologies }}</span>
-              </div>
-            </div>
-
-            <!-- Projects Section -->
-            <div class="section-title">
-              <h2>Personal Projects</h2>
-            </div>
-            <div class="section-card" *ngFor="let project of projects">
-              <h3 class="card-title">{{ project.title }}</h3>
-              <p class="project-description">{{ project.description }}</p>
-              <ul class="achievement-list">
-                <li *ngFor="let feature of project.features">{{ feature }}</li>
-              </ul>
-            </div>
-
-          </div>
-
-          <!-- Right Column -->
-          <div class="right-column">
-            
-            <!-- Skills Section -->
-            <div class="section-card">
-              <h3 class="section-header">Technical Skills</h3>
-              
-              <div class="skills-group">
-                <h4 class="skills-category">Frontend</h4>
-                <div class="skills-grid">
-                  <span *ngFor="let skill of skills.frontend" class="skill-badge">{{ skill }}</span>
-                </div>
-              </div>
-
-              <div class="skills-group">
-                <h4 class="skills-category">Backend</h4>
-                <div class="skills-grid">
-                  <span *ngFor="let skill of skills.backend" class="skill-badge">{{ skill }}</span>
-                </div>
-              </div>
-
-              <div class="skills-group">
-                <h4 class="skills-category">Database</h4>
-                <div class="skills-grid">
-                  <span *ngFor="let skill of skills.database" class="skill-badge">{{ skill }}</span>
-                </div>
-              </div>
-
-              <div class="skills-group">
-                <h4 class="skills-category">DevOps</h4>
-                <div class="skills-grid">
-                  <span *ngFor="let skill of skills.devops" class="skill-badge">{{ skill }}</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Education Section -->
-            <div class="section-card">
-              <h3 class="section-header">Education</h3>
-              <div *ngFor="let edu of education" class="education-item">
-                <div class="edu-header">
-                  <h4 class="edu-degree">{{ edu.degree }}</h4>
-                  <span class="period-badge-small">{{ edu.period }}</span>
-                </div>
-                <p class="edu-school">{{ edu.school }}</p>
-                <p class="edu-location">{{ edu.location }}</p>
-              </div>
-            </div>
-
-            <!-- Languages Section -->
-            <div class="section-card">
-              <h3 class="section-header">Languages</h3>
-              <div class="languages-grid">
-                <div *ngFor="let lang of languages" class="language-item">
-                  <span class="lang-flag">{{ lang.flag }}</span>
-                  <div class="lang-info">
-                    <span class="lang-name">{{ lang.name }}</span>
-                    <span class="lang-level">{{ lang.level }}</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Contact Details -->
-            <div class="section-card">
-              <h3 class="section-header">Details</h3>
-              <div class="details-grid">
-                <div class="detail-item">
-                  <span class="detail-icon">📧</span>
-                  <span class="detail-text">{{ profile.email }}</span>
-                </div>
-                <div class="detail-item">
-                  <span class="detail-icon">📱</span>
-                  <span class="detail-text">{{ profile.phone }}</span>
-                </div>
-                <div class="detail-item">
-                  <span class="detail-icon">📍</span>
-                  <span class="detail-text">{{ profile.location }}</span>
-                </div>
-                <div class="detail-item">
-                  <span class="detail-icon">💼</span>
-                  <a [href]="'https://' + profile.linkedin" target="_blank" class="detail-link">
-                    {{ profile.linkedin }}
-                  </a>
-                </div>
-              </div>
-            </div>
-
-          </div>
+    <aside class="resume-side">
+      <section class="side-card">
+        <h2>Skills</h2>
+        <div class="skill-group">
+          <h3>Frontend</h3>
+          <span *ngFor="let skill of skills.frontend">{{ skill }}</span>
         </div>
+        <div class="skill-group">
+          <h3>Backend</h3>
+          <span *ngFor="let skill of skills.backend">{{ skill }}</span>
+        </div>
+        <div class="skill-group">
+          <h3>AI / ML</h3>
+          <span *ngFor="let skill of skills.ai">{{ skill }}</span>
+        </div>
+        <div class="skill-group">
+          <h3>Database & DevOps</h3>
+          <span *ngFor="let skill of skills.database">{{ skill }}</span>
+          <span *ngFor="let skill of skills.devops">{{ skill }}</span>
+        </div>
+      </section>
 
-      </div>
-    </section>
+      <section class="side-card">
+        <h2>Education</h2>
+        <div *ngFor="let edu of education" class="education-item">
+          <strong>{{ edu.degree }}</strong>
+          <span>{{ edu.school }}</span>
+          <small>{{ edu.period }}</small>
+        </div>
+      </section>
+
+      <section class="side-card">
+        <h2>Languages</h2>
+        <div *ngFor="let lang of languages" class="language-row">
+          <span>{{ lang.name }}</span>
+          <strong>{{ lang.level }}</strong>
+        </div>
+      </section>
+
+      <section class="side-card">
+        <h2>Contact</h2>
+        <a href="mailto:amalguesmi455@gmail.com">amalguesmi455&#64;gmail.com</a>
+        <a href="tel:+21655333251">{{ profile.phone }}</a>
+        <a href="https://linkedin.com/in/amal-guesmi" target="_blank" rel="noreferrer">{{ profile.linkedin }}</a>
+      </section>
+    </aside>
+  </div>
+</section>

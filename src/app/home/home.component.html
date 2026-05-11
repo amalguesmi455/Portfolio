@@ -1,30 +1,327 @@
-    <section class="home-section">
-      <div class="home-content">
-        <div class="profile-container">
-          <div class="profile-image">
-            <img src="im.png" 
-                 alt="Profile" />
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<section id="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow hero-glow-alt"></div>
+  </div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <span class="dot-blink"></span>
+      Available for opportunities
+    </div>
+
+    <h1 class="hero-name">
+      AMAL
+      <span>GUESMI</span>
+    </h1>
+
+    <div class="hero-role-pill">
+      <svg class="hero-ng-logo" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 2 2 7l1.5 13L12 22l8.5-2L22 7z" fill="#dd0031" />
+        <path d="M12 2v20M2 7l10 3 10-3" stroke="#fff" stroke-width="1.5" opacity=".4" />
+        <path d="M8 16l2-4h4l2 4" stroke="#fff" stroke-width="1.2" />
+      </svg>
+      <span>Angular Expert · Full Stack Developer · AI Integration</span>
+    </div>
+
+    <p class="hero-desc">
+      Building <strong>scalable enterprise applications</strong> with Angular, Node.js,
+      Python and AI. Specialized in component architecture, performance optimization,
+      and RESTful APIs. Based in <strong>Tunis, Tunisia</strong>.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#projects" class="btn-red">View Projects</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="perspective-container">
+      <div class="card-3d" id="card3d">
+        <div class="code-window">
+          <div class="code-header">
+            <span class="code-dot r"></span>
+            <span class="code-dot y"></span>
+            <span class="code-dot g"></span>
+            <span class="code-filename">developer.component.ts</span>
           </div>
-          <div class="logo-overlay">
-            <div class="logo-circle">A|G</div>
+          <pre><span class="kw">&#64;Component</span>({{ '{' }}
+  <span class="prop">selector</span>: <span class="str">'amal-guesmi'</span>,
+  <span class="prop">template</span>: <span class="str">'Angular Expert'</span>
+{{ '}' }})
+<span class="kw">export class</span> <span class="fn">DeveloperComponent</span> {{ '{' }}
+  <span class="prop">name</span> = <span class="str">'Amal Guesmi'</span>;
+  <span class="prop">stack</span> = [
+    <span class="str">'Angular'</span>, <span class="str">'Node.js'</span>,
+    <span class="str">'Python'</span>, <span class="str">'AI/ML'</span>
+  ];
+  <span class="prop">available</span> = <span class="ng">true</span>;
+{{ '}' }}</pre>
+        </div>
+
+        <div class="card-3d-stats">
+          <div class="mini-stat">
+            <div class="mini-stat-num">4+</div>
+            <div class="mini-stat-label">Yrs Exp</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-num">8+</div>
+            <div class="mini-stat-label">Projects</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-num">3</div>
+            <div class="mini-stat-label">Langs</div>
           </div>
         </div>
-    <div class="intro-text">
-      <h1 class="main-title">Hello,</h1>
-      <h2 class="subtitle">I'm Amal_Dev</h2>
-      <p class="description">
-        Full Stack Developer with strong expertise in Angular, Node.js, Python,
-        and AI integration. Skilled in building scalable frontend and backend
-        solutions, RESTful APIs, CI/CD, Docker, and cloud architectures.
-        Experienced in Agile/Scrum environments and passionate about optimizing
-        projects and delivering robust, innovative solutions.
-      </p>
 
-      <div class="action-buttons">
-        <a routerLink="resume" class="btn btn-primary">Resume</a>
-        <a routerLink="projects" class="btn btn-secondary">Projects</a>
-        <a routerLink="contact" class="btn btn-primary">Contact</a>
+        <div class="floating-chips">
+          <span class="chip hot">Angular</span>
+          <span class="chip hot">TypeScript</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">Python</span>
+          <span class="chip">Docker</span>
+          <span class="chip">OpenAI</span>
+          <span class="chip">MySQL</span>
+          <span class="chip">MongoDB</span>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<section id="about">
+  <div class="s-header reveal">
+    <span class="s-num">01</span>
+    <h2 class="s-title">About</h2>
+    <div class="s-line"></div>
+  </div>
+
+  <div class="about-grid">
+    <div class="reveal">
+      <p class="about-lead">
+        I build <span>enterprise-grade</span><br />
+        web applications<br />
+        that actually scale.
+      </p>
+      <p class="about-p">
+        I'm a <strong>Full Stack Developer</strong> specializing in Angular, Node.js,
+        Python, and AI integration. My focus is clean architecture, RESTful APIs,
+        microservices, and scalable frontend and backend solutions.
+      </p>
+      <p class="about-p">
+        Comfortable with <strong>Agile/Scrum</strong> workflows, DevOps practices,
+        CI/CD pipelines, and unit testing. Driven by performance optimization and
+        creating innovative digital experiences.
+      </p>
+      <div class="info-table">
+        <div class="info-row"><span>Location</span><strong>Tunis, Tunisia</strong></div>
+        <div class="info-row"><span>Email</span><strong>amalguesmi455&#64;gmail.com</strong></div>
+        <div class="info-row"><span>Phone</span><strong>+216 55 333 251</strong></div>
+        <div class="info-row"><span>LinkedIn</span><strong>linkedin.com/in/amal-guesmi</strong></div>
+        <div class="info-row"><span>GitHub</span><strong>github.com/amalguesmi455</strong></div>
+      </div>
+    </div>
+
+    <div class="dna-card reveal">
+      <div class="dna-title">Creative DNA</div>
+      <div class="dna-item">
+        <div class="dna-icon">∞</div>
+        <p><strong>Full Stack Thinker</strong>From Angular components to Python services, I own the stack and connect the dots.</p>
+      </div>
+      <div class="dna-item">
+        <div class="dna-icon">AI</div>
+        <p><strong>AI Integration</strong>Experienced with OpenAI, Groq, and Mediapipe for useful intelligent systems.</p>
+      </div>
+      <div class="dna-item">
+        <div class="dna-icon">CI</div>
+        <p><strong>DevOps Mindset</strong>Docker, Jenkins, and CI/CD help me ship reliably and maintain with precision.</p>
+      </div>
+      <div class="dna-item">
+        <div class="dna-icon">UP</div>
+        <p><strong>Currently Leveling Up</strong>Master's in Software Engineering at TEK-UP University.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="s-header reveal">
+    <span class="s-num">02</span>
+    <h2 class="s-title">Skills</h2>
+    <div class="s-line"></div>
+  </div>
+
+  <div class="skills-layout">
+    <div class="skill-nav reveal">
+      <button type="button" class="skill-tab" [class.active]="activeSkill === 'frontend'" (click)="setActiveSkill('frontend')">Frontend</button>
+      <button type="button" class="skill-tab" [class.active]="activeSkill === 'backend'" (click)="setActiveSkill('backend')">Backend</button>
+      <button type="button" class="skill-tab" [class.active]="activeSkill === 'database'" (click)="setActiveSkill('database')">Database</button>
+      <button type="button" class="skill-tab" [class.active]="activeSkill === 'ai'" (click)="setActiveSkill('ai')">AI / ML</button>
+      <button type="button" class="skill-tab" [class.active]="activeSkill === 'devops'" (click)="setActiveSkill('devops')">DevOps</button>
+      <button type="button" class="skill-tab" [class.active]="activeSkill === 'method'" (click)="setActiveSkill('method')">Methodology</button>
+    </div>
+
+    <div class="skill-stage reveal">
+      <ng-container *ngFor="let group of skillGroups">
+        <div class="skill-panel" [class.active]="activeSkill === group.id">
+          <div class="skill-panel-title">{{ group.title }}</div>
+          <div class="skill-panel-sub">{{ group.subtitle }}</div>
+          <div class="skill-cards">
+            <div class="skill-card" *ngFor="let skill of group.skills">
+              <div class="skill-card-icon">{{ skill.icon }}</div>
+              <div class="skill-card-name">{{ skill.name }}</div>
+              <div class="skill-card-level">{{ skill.level }}</div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="s-header reveal">
+    <span class="s-num">03</span>
+    <h2 class="s-title">Experience</h2>
+    <div class="s-line"></div>
+  </div>
+
+  <div class="exp-timeline">
+    <div class="exp-item reveal" *ngFor="let item of experiences">
+      <div>
+        <div class="exp-date">{{ item.date }}</div>
+        <div class="exp-co">{{ item.company }}</div>
+      </div>
+      <div class="exp-dot"></div>
+      <div>
+        <h3 class="exp-title">{{ item.title }}</h3>
+        <p class="exp-desc">{{ item.description }}</p>
+        <div class="exp-tags">
+          <span class="exp-tag" *ngFor="let tag of item.tags">{{ tag }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="s-header reveal">
+    <span class="s-num">04</span>
+    <h2 class="s-title">Projects</h2>
+    <div class="s-line"></div>
+  </div>
+
+  <div class="projects-list">
+    <a class="project-row reveal" *ngFor="let project of projects" [href]="project.href">
+      <div class="project-row-num">{{ project.num }}</div>
+      <div class="project-info">
+        <div class="project-title-row">
+          <h3 class="project-name">{{ project.name }}</h3>
+          <div class="project-stack-inline">
+            <span class="stack-chip" *ngFor="let tag of project.stack">{{ tag }}</span>
+          </div>
+        </div>
+        <p class="project-desc-short">{{ project.description }}</p>
+      </div>
+      <div class="project-row-icon">{{ project.icon }}</div>
+      <div class="project-arrow">→</div>
+    </a>
+  </div>
+</section>
+
+<section id="education">
+  <div class="s-header reveal">
+    <span class="s-num">05</span>
+    <h2 class="s-title">Education</h2>
+    <div class="s-line"></div>
+  </div>
+
+  <div class="edu-grid">
+    <div class="edu-card reveal">
+      <h3>Software Engineering</h3>
+      <span>TEK-UP University</span>
+      <small>2023 - Present</small>
+    </div>
+    <div class="edu-card reveal">
+      <h3>Research Master in Computer Science</h3>
+      <span>Faculte des Sciences de Tunis (FST)</span>
+      <small>2020</small>
+    </div>
+    <div class="edu-card reveal">
+      <h3>Bachelor's in Computer Science</h3>
+      <span>Faculte des Sciences de Tunis (FST)</span>
+      <small>2016 - 2019</small>
+    </div>
+  </div>
+
+  <div class="lang-section reveal">
+    <h3>Languages</h3>
+    <div class="lang-row" *ngFor="let lang of languages">
+      <span>{{ lang.name }}</span>
+      <div class="lang-bar"><div class="lang-fill" [style.width.%]="lang.width"></div></div>
+      <small>{{ lang.level }}</small>
+    </div>
+  </div>
+</section>
+
+<section id="cv">
+  <div class="s-header reveal">
+    <span class="s-num">06</span>
+    <h2 class="s-title">Resume</h2>
+    <div class="s-line"></div>
+  </div>
+  <div class="cv-panel reveal">
+    <div>
+      <span>PDF Resume</span>
+      <h3>Prefer the classic CV format?</h3>
+      <p>Open the PDF version to review education, experience, technologies, and contact details.</p>
+    </div>
+    <div class="cv-actions">
+      <a href="Amal_Guesmi_CV.pdf" target="_blank" rel="noreferrer" class="btn-red">Open CV PDF</a>
+      <a href="Amal_Guesmi_CV.pdf" download class="btn-outline">Download</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="s-header reveal">
+    <span class="s-num">07</span>
+    <h2 class="s-title">Contact</h2>
+    <div class="s-line"></div>
+  </div>
+
+  <div class="contact-wrap">
+    <div class="reveal">
+      <h3 class="contact-headline">Let's build <span>together.</span></h3>
+      <p class="contact-sub">
+        Open to full-time roles, freelance projects, and collaborations.
+        I usually respond within 24 hours.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:amalguesmi455@gmail.com" class="c-link"><span>Email</span><strong>amalguesmi455&#64;gmail.com</strong></a>
+        <a href="tel:+21655333251" class="c-link"><span>Phone</span><strong>+216 55 333 251</strong></a>
+        <a href="https://linkedin.com/in/amal-guesmi" target="_blank" rel="noreferrer" class="c-link"><span>LinkedIn</span><strong>linkedin.com/in/amal-guesmi</strong></a>
+        <a href="https://github.com/amalguesmi455" target="_blank" rel="noreferrer" class="c-link"><span>GitHub</span><strong>github.com/amalguesmi455</strong></a>
+      </div>
+    </div>
+
+    <div class="form-card reveal">
+      <label>Your name<input type="text" placeholder="Jane Smith" /></label>
+      <label>Email<input type="email" placeholder="jane&#64;company.com" /></label>
+      <label>Message<textarea placeholder="Tell me about your project..."></textarea></label>
+      <button type="button" (click)="handleFormSubmit()" [disabled]="isSending || isMessageSent">
+        {{ isSending ? 'Sending...' : isMessageSent ? 'Message Sent!' : 'Send Message' }}
+      </button>
     </div>
   </div>
 </section>

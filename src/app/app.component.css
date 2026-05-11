@@ -1,17 +1,67 @@
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
 
-    .app-container {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-      background-color: #f5f5f5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+.main-content {
+  flex: 1;
+}
 
-    .main-content {
-      flex: 1;
-    }
+.scroll-toggle {
+  position: fixed;
+  right: clamp(18px, 4vw, 34px);
+  bottom: clamp(18px, 4vw, 34px);
+  z-index: 120;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(120, 169, 220, 0.44);
+  border-radius: 8px;
+  background:
+    linear-gradient(145deg, rgba(70, 133, 198, 0.28), rgba(255, 255, 255, 0.055)),
+    rgba(8, 13, 24, 0.88);
+  color: var(--text);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.34);
+  cursor: pointer;
+  backdrop-filter: blur(16px);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.scroll-toggle:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  background:
+    linear-gradient(145deg, rgba(70, 133, 198, 0.42), rgba(120, 169, 220, 0.12)),
+    rgba(8, 13, 24, 0.94);
+}
+
+.scroll-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.scroll-toggle span {
+  width: 14px;
+  height: 14px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.scroll-toggle-up span {
+  transform: translateY(3px) rotate(225deg);
+}
+
+@media (max-width: 560px) {
+  .scroll-toggle {
+    width: 46px;
+    height: 46px;
+    right: 16px;
+    bottom: 16px;
+  }
+}
