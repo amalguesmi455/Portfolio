@@ -88,7 +88,11 @@
   .header {
     flex-wrap: wrap;
     gap: 14px;
-    padding-block: 14px;
+    padding: 14px 24px;
+  }
+
+  .brand-text {
+    font-size: 1.1rem;
   }
 
   .nav-links {
@@ -107,9 +111,64 @@
 
   .nav-link {
     flex: 0 0 auto;
+    font-size: 0.65rem;
   }
 
   .nav-cta {
     padding: 10px 14px;
+    font-size: 0.65rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .header {
+    padding: 12px 18px;
+    gap: 12px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-text {
+    font-size: 1rem;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-link {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+
+  .nav-cta {
+    padding: 8px 12px;
+    font-size: 0.6rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .header {
+    padding: 10px 14px;
+    gap: 8px;
+  }
+
+  .brand-text {
+    font-size: 0.9rem;
+  }
+
+  .nav-links {
+    gap: 8px;
+  }
+
+  .nav-link {
+    font-size: 0.55rem;
+  }
+
+  .nav-cta {
+    padding: 7px 10px;
+    font-size: 0.55rem;
   }
 }

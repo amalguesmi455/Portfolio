@@ -108,16 +108,16 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       tags: ['Python', 'Mediapipe', 'UML', 'Computer Vision']
     },
     {
-      date: 'Umanlink',
-      company: 'AI / Full-Stack',
+      date: '2021 - 2022',
+      company: 'Umanlink Digital',
       status: 'DEBUG',
       title: 'QA Evaluation System',
       description: 'Built an AI-powered response generation, classification, and scoring system using Groq and OpenAI APIs with interactive dashboards.',
       tags: ['PHP', 'JavaScript', 'MySQL', 'Groq API', 'OpenAI API', 'Chart.js']
     },
     {
-      date: 'Umanlink',
-      company: 'Full-Stack Platform',
+      date: '2022 - 2023',
+      company: 'Umanlink Digital',
       status: 'SUCCESS',
       title: 'ArtIA - Intelligent Art Platform',
       description: 'Developed an intelligent platform for art analysis and collection management with Angular frontend, Node.js backend, REST APIs, and AI-powered features.',
@@ -139,7 +139,8 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       name: 'CineMood',
       icon: 'CM',
       status: 'optimized',
-      href: 'https://github.com/amalguesmi455/CineMood.git',
+      repoHref: 'https://github.com/amalguesmi455/CineMood.git',
+      screenshot: 'assets/screenshots/cinemood.png',
       stack: ['Angular', 'TMDB API', 'Emotion AI'],
       description: 'Mood-based movie recommendation platform with a modern responsive Angular interface and TMDB API integration.'
     },
@@ -148,7 +149,8 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       name: 'Made4You',
       icon: 'M4',
       status: 'in-progress',
-      href: 'https://gitlab.com/youssraarhouma/madeforyoufront.git',
+      repoHref: 'https://gitlab.com/youssraarhouma/madeforyoufront.git',
+      screenshot: 'assets/screenshots/made4you.png',
       stack: ['Angular', 'Node.js', 'MySQL', 'AI Assistant'],
       description: 'Artisan marketplace with product management, cart, payments, vendor space, and AI recommendations.'
     },
@@ -157,7 +159,8 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       name: 'Auth App',
       icon: 'AU',
       status: 'resolved',
-      href: '#contact',
+      repoHref: '#contact',
+      screenshot: 'assets/screenshots/authapp.png',
       stack: ['PHP', 'MySQL', 'Docker', 'Jenkins'],
       description: 'Secure authentication application with CI/CD, containerized deployment, and automated builds.'
     },
@@ -166,7 +169,8 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       name: 'Smart Parking',
       icon: 'PK',
       status: 'optimized',
-      href: '#contact',
+      repoHref: '#contact',
+      screenshot: 'assets/screenshots/smartparking.png',
       stack: ['Node.js', 'MySQL', 'Docker', 'Git'],
       description: 'Parking management system with REST API architecture, MySQL database, and Docker deployment.'
     },
@@ -175,7 +179,8 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       name: 'Task Manager',
       icon: 'TM',
       status: 'resolved',
-      href: '#contact',
+      repoHref: '#contact',
+      screenshot: 'assets/screenshots/taskmanager.png',
       stack: ['Python', 'MySQL', 'Docker', 'Git'],
       description: 'Task management application with authentication, search, CRUD functionality, and Docker support.'
     }

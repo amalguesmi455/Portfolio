@@ -1014,10 +1014,10 @@ section {
 .project-row {
   position: relative;
   display: grid;
-  grid-template-columns: 80px 1fr auto auto;
-  gap: 28px;
+  grid-template-columns: 80px 110px 1fr auto auto;
+  gap: 24px;
   align-items: center;
-  padding: 28px 32px;
+  padding: 20px 28px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--card);
@@ -1051,6 +1051,8 @@ section {
 }
 
 .project-info,
+.project-thumb,
+.project-links,
 .project-row-icon,
 .project-arrow {
   position: relative;
@@ -1122,6 +1124,86 @@ section {
 .project-row:hover .project-arrow {
   color: var(--ng);
   transform: translateX(4px);
+}
+
+/* ── Screenshot thumbnail ──────────────────────────────────── */
+.project-thumb {
+  width: 110px;
+  height: 70px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  flex-shrink: 0;
+}
+
+.project-screenshot {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  display: block;
+  filter: saturate(0.8) brightness(0.85);
+  transition: filter 0.3s, transform 0.3s;
+}
+
+.project-row:hover .project-screenshot {
+  filter: saturate(1) brightness(1);
+  transform: scale(1.05);
+}
+
+.project-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 122, 204, 0.08);
+  color: var(--ng);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* ── Repo / Contact buttons ────────────────────────────────── */
+.project-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.project-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.project-link-btn.repo {
+  border: 1px solid rgba(0, 122, 204, 0.28);
+  background: rgba(0, 122, 204, 0.08);
+  color: var(--ng);
+}
+
+.project-link-btn.repo:hover {
+  background: rgba(0, 122, 204, 0.2);
+  border-color: rgba(0, 122, 204, 0.55);
+}
+
+.project-link-btn.contact {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
+  color: var(--muted);
+}
+
+.project-link-btn.contact:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--text);
 }
 
 .edu-grid {
@@ -1459,11 +1541,16 @@ section {
   }
 
   .project-row {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 90px 1fr auto auto;
   }
 
   .project-row-num {
     display: none;
+  }
+
+  .project-thumb {
+    width: 90px;
+    height: 60px;
   }
 }
 
@@ -1673,6 +1760,17 @@ section:not(#hero) .s-line {
   color: #cce7ff;
   font-family: "JetBrains Mono", monospace;
   font-size: .72rem;
+}
+
+.project-link-btn.repo {
+  border-color: rgba(79,193,255,.28);
+  background: rgba(0,122,204,.1);
+  color: var(--blue);
+}
+
+.project-link-btn.repo:hover {
+  background: rgba(0,122,204,.22);
+  border-color: rgba(79,193,255,.55);
 }
 
 .project-row:hover .project-arrow {
@@ -2373,5 +2471,75 @@ section:not(#hero) .s-line {
 
   .tech-orb {
     width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  section,
+  #hero {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .hero-name {
+    font-size: clamp(3rem, 12vw, 4.2rem);
+  }
+
+  .hero-desc {
+    font-size: .95rem;
+    max-width: 100%;
+  }
+
+  .hero-actions,
+  .cv-actions,
+  .btn-red,
+  .btn-outline {
+    width: 100%;
+  }
+
+  .workspace-shell {
+    border-radius: 8px;
+    box-shadow: 0 18px 48px rgba(0,0,0,.28);
+  }
+
+  .profile-preview,
+  .holo-card,
+  .bug-card {
+    margin: 0 0 16px;
+  }
+
+  .profile-tags {
+    gap: 6px;
+  }
+
+  .profile-tags span,
+  .holo-tags span {
+    padding: 5px 8px;
+  }
+
+  .tech-dock {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .project-row,
+  .info-table,
+  .about-grid,
+  .skills-layout,
+  .contact-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .project-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .project-thumb,
+  .project-row-num {
+    display: none;
+  }
+
+  .tab {
+    padding: 10px 12px;
+    font-size: .68rem;
   }
 }
