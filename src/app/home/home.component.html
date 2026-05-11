@@ -1,4 +1,4 @@
-<div class="cursor" id="cursor"></div>
+﻿<div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 
 <section id="hero" class="vscode-hero">
@@ -10,26 +10,43 @@
 
   <div class="workspace-shell">
     <aside class="activity-bar" aria-label="Workspace shortcuts">
-      <span class="activity active">EX</span>
-      <span class="activity">SC</span>
-      <span class="activity">DB</span>
-      <span class="activity">AI</span>
+      <span class="activity active" title="Explorer">&lt;/&gt;</span>
+      <span class="activity" title="Source Control">git</span>
+      <span class="activity bug-activity" title="Debug">bug</span>
+      <span class="activity" title="AI Systems">AI</span>
     </aside>
 
     <aside class="explorer-pane">
       <div class="pane-label">Explorer</div>
       <div class="workspace-title">AMAL_PORTFOLIO</div>
-      <a href="#about" class="file-row active">about.amal.ts</a>
-      <a href="#skills" class="file-row">skills.json</a>
-      <a href="#projects" class="file-row">projects.md</a>
-      <a href="#experience" class="file-row">experience.log</a>
-      <a href="#contact" class="file-row">contact.http</a>
+      <ng-container *ngFor="let group of workspace.filesByFolder()">
+        <div class="folder-row">{{ group.folder }}</div>
+        <a
+          *ngFor="let file of group.files; trackBy: trackByFileId"
+          [href]="'#' + file.sectionId"
+          class="file-row ide-tooltip"
+          [class.active]="workspace.activeFile().id === file.id"
+          [class.muted]="file.folder === 'debug'"
+          [attr.data-tooltip]="file.description"
+          (click)="openWorkspaceFile($event, file)"
+        >
+          <span class="file-ext" [ngClass]="file.extension">{{ file.extension.toUpperCase() }}</span>
+          {{ file.label }}
+        </a>
+      </ng-container>
     </aside>
 
     <main class="editor-pane">
       <div class="editor-tabs">
-        <span class="tab active">amal-guesmi.ts</span>
-        <span class="tab">profile.preview</span>
+        <button
+          type="button"
+          class="tab"
+          *ngFor="let tab of workspace.openTabs(); trackBy: trackByFileId"
+          [class.active]="workspace.activeFile().id === tab.id"
+          (click)="switchWorkspaceTab(tab)"
+        >
+          {{ tab.label }}
+        </button>
       </div>
 
       <div class="editor-grid">
@@ -40,12 +57,17 @@
             <span>Guesmi</span>
           </h1>
           <div class="hero-role-pill">
-            <span>Full Stack Developer · Angular · Node.js · Python · AI</span>
+            <span>Full Stack Developer / Angular / Node.js / Python / AI</span>
           </div>
           <p class="hero-desc">
-            I build <strong>scalable web applications</strong> with clean architecture,
-            practical APIs, intelligent features, and polished user interfaces.
+            I debug complexity into <strong>scalable web applications</strong> with clean architecture,
+            practical APIs, intelligent features, and polished developer-minded interfaces.
           </p>
+          <div class="debug-strip" aria-label="Brand diagnostics">
+            <span class="debug-pill info">INFO</span>
+            <span>Compiling ideas into reliable systems</span>
+            <span class="debug-pill success">PASS</span>
+          </div>
           <div class="hero-actions">
             <a href="#projects" class="btn-red">Run Projects</a>
             <a href="#contact" class="btn-outline">Open Contact</a>
@@ -69,28 +91,64 @@
             <span>APIs</span>
             <span>AI</span>
           </div>
+          <div class="bug-card" aria-label="Debug identity">
+            <div class="bug-mark" aria-hidden="true">
+              <span></span>
+            </div>
+            <div>
+              <strong>Debug mindset</strong>
+              <p>Trace the issue. Refactor the flow. Ship the fix.</p>
+            </div>
+          </div>
         </div>
       </div>
 
       <div class="terminal-panel">
         <div class="terminal-tabs">
           <span class="active">TERMINAL</span>
-          <span>OUTPUT</span>
+          <span>{{ workspace.systemStatus() }}</span>
           <span>PROBLEMS</span>
         </div>
-        <p><span>$</span> npm run portfolio -- --brand=vscode</p>
-        <p class="terminal-ok">Compiled successfully. Ready for opportunities.</p>
+        <p><span>$</span> open {{ workspace.activeFile().path }}</p>
+        <p *ngFor="let log of workspace.terminalLogs()" [class]="getLogClass(log.level)">
+          <span>[{{ log.level }}]</span> {{ log.message }}
+          <small *ngIf="log.context"> // {{ log.context }}</small>
+        </p>
       </div>
     </main>
   </div>
 
   <div class="vs-statusbar">
     <span>main</span>
-    <span>TypeScript</span>
-    <span>Angular</span>
+    <span>{{ workspace.activeFile().label }}</span>
+    <span>{{ workspace.systemStatus() }}</span>
     <span>Tunis, Tunisia</span>
   </div>
 </section>
+
+<div class="command-backdrop" *ngIf="workspace.commandPaletteOpen()" (click)="workspace.toggleCommandPalette(false)">
+  <div class="command-palette" role="dialog" aria-label="Command palette" (click)="$event.stopPropagation()">
+    <div class="command-input-row">
+      <span>Ctrl+P</span>
+      <input
+        type="text"
+        autofocus
+        placeholder="Search files, sections, projects..."
+        [value]="workspace.commandQuery()"
+        (input)="updateCommandQuery($event)"
+      />
+    </div>
+    <button
+      type="button"
+      class="command-item"
+      *ngFor="let item of workspace.filteredCommands(); trackBy: trackByCommandId"
+      (click)="runCommand(item)"
+    >
+      <span>{{ item.label }}</span>
+      <small>{{ item.subtitle }}</small>
+    </button>
+  </div>
+</div>
 
 <section id="about">
   <div class="s-header reveal">
@@ -128,7 +186,7 @@
     <div class="dna-card reveal">
       <div class="dna-title">Creative DNA</div>
       <div class="dna-item">
-        <div class="dna-icon">∞</div>
+        <div class="dna-icon">SYS</div>
         <p><strong>Full Stack Thinker</strong>From Angular components to Python services, I own the stack and connect the dots.</p>
       </div>
       <div class="dna-item">
@@ -165,15 +223,39 @@
     </div>
 
     <div class="skill-stage reveal">
+      <div class="tech-dock systems-dock" aria-label="Language and framework shortcuts">
+        <button
+          type="button"
+          class="tech-orb ide-tooltip"
+          *ngFor="let tech of techDock"
+          [ngClass]="tech.id"
+          [attr.data-tooltip]="tech.name + ' - ' + tech.label"
+          (click)="selectTechSystem(tech)"
+        >
+          <span>{{ tech.icon }}</span>
+          <small>{{ tech.name }}</small>
+        </button>
+      </div>
       <ng-container *ngFor="let group of skillGroups">
         <div class="skill-panel" [class.active]="activeSkill === group.id">
           <div class="skill-panel-title">{{ group.title }}</div>
           <div class="skill-panel-sub">{{ group.subtitle }}</div>
+          <div class="system-logline">
+            <span>[DEBUG]</span> Module loaded. Dependencies mapped by role and runtime value.
+          </div>
           <div class="skill-cards">
-            <div class="skill-card" *ngFor="let skill of group.skills">
+            <div
+              class="skill-card ide-tooltip"
+              *ngFor="let skill of group.skills"
+              [ngClass]="getIconClass(skill.name)"
+              [attr.data-tooltip]="'Inspect dependency: ' + skill.tag"
+              (mouseenter)="inspectSkill(skill)"
+              (click)="inspectSkill(skill)"
+            >
               <div class="skill-card-icon">{{ skill.icon }}</div>
               <div class="skill-card-name">{{ skill.name }}</div>
               <div class="skill-card-level">{{ skill.level }}</div>
+              <div class="skill-card-tag">{{ skill.tag }}</div>
             </div>
           </div>
         </div>
@@ -194,6 +276,7 @@
       <div>
         <div class="exp-date">{{ item.date }}</div>
         <div class="exp-co">{{ item.company }}</div>
+        <div class="diagnostic-label" [ngClass]="item.status.toLowerCase()">{{ item.status }}</div>
       </div>
       <div class="exp-dot"></div>
       <div>
@@ -215,11 +298,18 @@
   </div>
 
   <div class="projects-list">
-    <a class="project-row reveal" *ngFor="let project of projects" [href]="project.href">
+    <a
+      class="project-row reveal ide-tooltip"
+      *ngFor="let project of projects"
+      [href]="project.href"
+      [attr.data-tooltip]="'Status: ' + project.status + ' / click to open repository or contact'"
+      (mouseenter)="inspectProject(project)"
+    >
       <div class="project-row-num">{{ project.num }}</div>
       <div class="project-info">
         <div class="project-title-row">
           <h3 class="project-name">{{ project.name }}</h3>
+          <span class="project-status">{{ project.status }}</span>
           <div class="project-stack-inline">
             <span class="stack-chip" *ngFor="let tag of project.stack">{{ tag }}</span>
           </div>
@@ -227,7 +317,7 @@
         <p class="project-desc-short">{{ project.description }}</p>
       </div>
       <div class="project-row-icon">{{ project.icon }}</div>
-      <div class="project-arrow">→</div>
+      <div class="project-arrow">-&gt;</div>
     </a>
   </div>
 </section>

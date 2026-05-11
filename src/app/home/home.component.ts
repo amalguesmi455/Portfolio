@@ -1,5 +1,6 @@
-import { AfterViewInit, Component, OnDestroy } from '@angular/core';
+import { AfterViewInit, Component, HostListener, inject, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { CommandItem, WorkspaceFile, WorkspaceService } from '../workspace.service';
 
 @Component({
   selector: 'app-home',
@@ -8,80 +9,91 @@ import { CommonModule } from '@angular/common';
   styleUrl: './home.component.css'
 })
 export class HomeComponent implements AfterViewInit, OnDestroy {
+  readonly workspace = inject(WorkspaceService);
   activeSkill = 'frontend';
   isMessageSent = false;
   isSending = false;
 
+  techDock = [
+    { id: 'angular', icon: 'A', name: 'Angular', system: 'frontend', label: 'Component architecture' },
+    { id: 'typescript', icon: 'TS', name: 'TypeScript', system: 'frontend', label: 'Typed application logic' },
+    { id: 'node', icon: 'ND', name: 'Node.js', system: 'backend', label: 'API services' },
+    { id: 'python', icon: 'PY', name: 'Python', system: 'backend', label: 'Automation and AI logic' },
+    { id: 'mysql', icon: 'SQL', name: 'MySQL', system: 'database', label: 'Relational data model' },
+    { id: 'docker', icon: 'DK', name: 'Docker', system: 'devops', label: 'Containerized delivery' },
+    { id: 'ai', icon: 'AI', name: 'AI APIs', system: 'ai', label: 'Intelligent product features' }
+  ];
+
   skillGroups = [
     {
       id: 'frontend',
-      title: 'Frontend',
-      subtitle: '// Building interfaces that delight',
+      title: 'Frontend System',
+      subtitle: '// Frontend system: components, state, interaction',
       skills: [
-        { icon: 'A', name: 'Angular', level: 'Expert' },
-        { icon: 'TS', name: 'TypeScript', level: 'Expert' },
-        { icon: 'JS', name: 'JavaScript', level: 'Expert' },
-        { icon: 'H5', name: 'HTML5', level: 'Expert' },
-        { icon: 'CSS', name: 'CSS3', level: 'Advanced' },
-        { icon: 'BS', name: 'Bootstrap', level: 'Advanced' },
-        { icon: 'CH', name: 'Chart.js', level: 'Proficient' }
+        { icon: 'A', name: 'Angular', level: 'Expert', tag: 'component runtime' },
+        { icon: 'TS', name: 'TypeScript', level: 'Expert', tag: 'type safety' },
+        { icon: 'JS', name: 'JavaScript', level: 'Expert', tag: 'browser logic' },
+        { icon: 'H5', name: 'HTML5', level: 'Expert', tag: 'semantic UI' },
+        { icon: 'CSS', name: 'CSS3', level: 'Advanced', tag: 'layout system' },
+        { icon: 'BS', name: 'Bootstrap', level: 'Advanced', tag: 'rapid UI' },
+        { icon: 'CH', name: 'Chart.js', level: 'Proficient', tag: 'data visuals' }
       ]
     },
     {
       id: 'backend',
-      title: 'Backend',
-      subtitle: '// Powering APIs and services',
+      title: 'Backend System',
+      subtitle: '// Backend system: services, contracts, APIs',
       skills: [
-        { icon: 'N', name: 'Node.js', level: 'Expert' },
-        { icon: 'PY', name: 'Python', level: 'Expert' },
-        { icon: 'PHP', name: 'PHP', level: 'Proficient' },
-        { icon: 'API', name: 'REST APIs', level: 'Expert' },
-        { icon: 'MS', name: 'Microservices', level: 'Advanced' }
+        { icon: 'N', name: 'Node.js', level: 'Expert', tag: 'services' },
+        { icon: 'PY', name: 'Python', level: 'Expert', tag: 'automation' },
+        { icon: 'PHP', name: 'PHP', level: 'Proficient', tag: 'server logic' },
+        { icon: 'API', name: 'REST APIs', level: 'Expert', tag: 'contracts' },
+        { icon: 'MS', name: 'Microservices', level: 'Advanced', tag: 'boundaries' }
       ]
     },
     {
       id: 'database',
       title: 'Database',
-      subtitle: '// Structuring data intelligently',
+      subtitle: '// Data system: models, queries, persistence',
       skills: [
-        { icon: 'SQL', name: 'MySQL', level: 'Expert' },
-        { icon: 'MDB', name: 'MongoDB', level: 'Advanced' },
-        { icon: 'DB', name: 'SQL', level: 'Expert' }
+        { icon: 'SQL', name: 'MySQL', level: 'Expert', tag: 'relational data' },
+        { icon: 'MDB', name: 'MongoDB', level: 'Advanced', tag: 'document data' },
+        { icon: 'DB', name: 'SQL', level: 'Expert', tag: 'query logic' }
       ]
     },
     {
       id: 'ai',
       title: 'AI / ML',
-      subtitle: '// Infusing intelligence into systems',
+      subtitle: '// AI system: useful intelligence, not decoration',
       skills: [
-        { icon: 'CV', name: 'Mediapipe', level: 'Expert' },
-        { icon: 'AI', name: 'OpenAI API', level: 'Advanced' },
-        { icon: 'GQ', name: 'Groq API', level: 'Advanced' },
-        { icon: 'ML', name: 'AI Integration', level: 'Advanced' }
+        { icon: 'CV', name: 'Mediapipe', level: 'Expert', tag: 'computer vision' },
+        { icon: 'AI', name: 'OpenAI API', level: 'Advanced', tag: 'language systems' },
+        { icon: 'GQ', name: 'Groq API', level: 'Advanced', tag: 'fast inference' },
+        { icon: 'ML', name: 'AI Integration', level: 'Advanced', tag: 'product logic' }
       ]
     },
     {
       id: 'devops',
       title: 'DevOps',
-      subtitle: '// Shipping reliably, every time',
+      subtitle: '// Dev tools system: build, test, deploy',
       skills: [
-        { icon: 'DK', name: 'Docker', level: 'Advanced' },
-        { icon: 'CI', name: 'CI/CD', level: 'Advanced' },
-        { icon: 'JK', name: 'Jenkins', level: 'Proficient' },
-        { icon: 'GIT', name: 'Git', level: 'Expert' },
-        { icon: 'GH', name: 'GitHub', level: 'Expert' },
-        { icon: 'GL', name: 'GitLab', level: 'Advanced' }
+        { icon: 'DK', name: 'Docker', level: 'Advanced', tag: 'containers' },
+        { icon: 'CI', name: 'CI/CD', level: 'Advanced', tag: 'delivery' },
+        { icon: 'JK', name: 'Jenkins', level: 'Proficient', tag: 'pipelines' },
+        { icon: 'GIT', name: 'Git', level: 'Expert', tag: 'versioning' },
+        { icon: 'GH', name: 'GitHub', level: 'Expert', tag: 'collaboration' },
+        { icon: 'GL', name: 'GitLab', level: 'Advanced', tag: 'repositories' }
       ]
     },
     {
       id: 'method',
       title: 'Methodology',
-      subtitle: '// Working smart, shipping clean',
+      subtitle: '// Process system: debug, test, improve',
       skills: [
-        { icon: 'SCR', name: 'Agile/Scrum', level: 'Expert' },
-        { icon: 'UT', name: 'Unit Testing', level: 'Advanced' },
-        { icon: 'OPS', name: 'DevOps', level: 'Advanced' },
-        { icon: 'UML', name: 'UML', level: 'Advanced' }
+        { icon: 'SCR', name: 'Agile/Scrum', level: 'Expert', tag: 'iteration' },
+        { icon: 'UT', name: 'Unit Testing', level: 'Advanced', tag: 'quality checks' },
+        { icon: 'OPS', name: 'DevOps', level: 'Advanced', tag: 'release flow' },
+        { icon: 'UML', name: 'UML', level: 'Advanced', tag: 'modeling' }
       ]
     }
   ];
@@ -90,6 +102,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     {
       date: '2020 - 2023',
       company: 'Umanlink Digital',
+      status: 'SUCCESS',
       title: 'MIRAE - Backend Python Developer',
       description: 'Developed a micromovement analysis module with Mediapipe integration and landmark extraction. Designed the backend architecture for automated movement interpretation.',
       tags: ['Python', 'Mediapipe', 'UML', 'Computer Vision']
@@ -97,6 +110,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     {
       date: 'Umanlink',
       company: 'AI / Full-Stack',
+      status: 'DEBUG',
       title: 'QA Evaluation System',
       description: 'Built an AI-powered response generation, classification, and scoring system using Groq and OpenAI APIs with interactive dashboards.',
       tags: ['PHP', 'JavaScript', 'MySQL', 'Groq API', 'OpenAI API', 'Chart.js']
@@ -104,6 +118,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     {
       date: 'Umanlink',
       company: 'Full-Stack Platform',
+      status: 'SUCCESS',
       title: 'ArtIA - Intelligent Art Platform',
       description: 'Developed an intelligent platform for art analysis and collection management with Angular frontend, Node.js backend, REST APIs, and AI-powered features.',
       tags: ['Angular', 'Node.js', 'MySQL', 'AI/ML', 'REST APIs']
@@ -111,6 +126,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     {
       date: '2019',
       company: 'Telecom Internship',
+      status: 'INFO',
       title: 'Distributed Router with Secure Link',
       description: 'Designed and implemented a distributed router with secure communication using network virtualization and security tools.',
       tags: ['GNS3', 'PFSENSE', 'VMware', 'Kali Linux', 'Wireshark']
@@ -122,6 +138,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       num: '01',
       name: 'CineMood',
       icon: 'CM',
+      status: 'optimized',
       href: 'https://github.com/amalguesmi455/CineMood.git',
       stack: ['Angular', 'TMDB API', 'Emotion AI'],
       description: 'Mood-based movie recommendation platform with a modern responsive Angular interface and TMDB API integration.'
@@ -130,6 +147,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       num: '02',
       name: 'Made4You',
       icon: 'M4',
+      status: 'in-progress',
       href: 'https://gitlab.com/youssraarhouma/madeforyoufront.git',
       stack: ['Angular', 'Node.js', 'MySQL', 'AI Assistant'],
       description: 'Artisan marketplace with product management, cart, payments, vendor space, and AI recommendations.'
@@ -138,6 +156,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       num: '03',
       name: 'Auth App',
       icon: 'AU',
+      status: 'resolved',
       href: '#contact',
       stack: ['PHP', 'MySQL', 'Docker', 'Jenkins'],
       description: 'Secure authentication application with CI/CD, containerized deployment, and automated builds.'
@@ -146,6 +165,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       num: '04',
       name: 'Smart Parking',
       icon: 'PK',
+      status: 'optimized',
       href: '#contact',
       stack: ['Node.js', 'MySQL', 'Docker', 'Git'],
       description: 'Parking management system with REST API architecture, MySQL database, and Docker deployment.'
@@ -154,6 +174,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       num: '05',
       name: 'Task Manager',
       icon: 'TM',
+      status: 'resolved',
       href: '#contact',
       stack: ['Python', 'MySQL', 'Docker', 'Git'],
       description: 'Task management application with authentication, search, CRUD functionality, and Docker support.'
@@ -189,16 +210,82 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 
   setActiveSkill(skillId: string): void {
     this.activeSkill = skillId;
+    this.workspace.log('DEBUG', `Skill system selected: ${skillId}`, 'skills.json');
+  }
+
+  selectTechSystem(tech: { name: string; system: string; label: string }): void {
+    this.setActiveSkill(tech.system);
+    this.workspace.log('INFO', `Inspecting ${tech.name}`, tech.label);
+    this.scrollToSection('skills');
+  }
+
+  inspectSkill(skill: { name: string; tag: string }): void {
+    this.workspace.log('DEBUG', `${skill.name} dependency inspected`, skill.tag);
+  }
+
+  inspectProject(project: { name: string; status: string }): void {
+    this.workspace.log('INFO', `Project module focused: ${project.name}`, project.status);
+  }
+
+  getIconClass(name: string): string {
+    return name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   }
 
   handleFormSubmit(): void {
     this.isSending = true;
     this.isMessageSent = false;
+    this.workspace.log('INFO', 'POST /contact request started', 'contact.http');
 
     setTimeout(() => {
       this.isSending = false;
       this.isMessageSent = true;
+      this.workspace.log('SUCCESS', 'Contact request validated locally', 'contact.http');
     }, 900);
+  }
+
+  openWorkspaceFile(event: Event, file: WorkspaceFile): void {
+    event.preventDefault();
+    this.workspace.openFile(file, 'explorer');
+    this.scrollToSection(file.sectionId);
+  }
+
+  switchWorkspaceTab(file: WorkspaceFile): void {
+    this.workspace.switchTab(file);
+    this.scrollToSection(file.sectionId);
+  }
+
+  runCommand(item: CommandItem): void {
+    const file = this.workspace.runCommand(item);
+    this.scrollToSection(file.sectionId);
+  }
+
+  updateCommandQuery(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.workspace.commandQuery.set(input.value);
+  }
+
+  trackByFileId(_: number, file: WorkspaceFile): string {
+    return file.id;
+  }
+
+  trackByCommandId(_: number, item: CommandItem): string {
+    return item.id;
+  }
+
+  getLogClass(level: string): string {
+    return `terminal-${level.toLowerCase()}`;
+  }
+
+  @HostListener('window:keydown', ['$event'])
+  handleShortcut(event: KeyboardEvent): void {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'p') {
+      event.preventDefault();
+      this.workspace.toggleCommandPalette(true);
+    }
+
+    if (event.key === 'Escape' && this.workspace.commandPaletteOpen()) {
+      this.workspace.toggleCommandPalette(false);
+    }
   }
 
   private setupCursor(): void {
@@ -266,6 +353,12 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     this.updateActiveNav();
   }
 
+  private scrollToSection(sectionId: string): void {
+    window.setTimeout(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
   private updateActiveNav = (): void => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('section[id]'));
     const dots = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-dot'));
@@ -276,6 +369,8 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     if (!activeSection) {
       return;
     }
+
+    this.workspace.setSection(activeSection.id);
 
     dots.forEach((dot) => {
       dot.classList.toggle('active', dot.getAttribute('href') === `#${activeSection.id}`);
