@@ -1,101 +1,94 @@
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 
-<section id="hero">
+<section id="hero" class="vscode-hero">
   <div class="hero-bg" aria-hidden="true">
     <div class="hero-grid"></div>
     <div class="hero-glow"></div>
     <div class="hero-glow hero-glow-alt"></div>
   </div>
 
-  <div class="hero-left">
-    <div class="hero-eyebrow">
-      <span class="dot-blink"></span>
-      Available for opportunities
-    </div>
+  <div class="workspace-shell">
+    <aside class="activity-bar" aria-label="Workspace shortcuts">
+      <span class="activity active">EX</span>
+      <span class="activity">SC</span>
+      <span class="activity">DB</span>
+      <span class="activity">AI</span>
+    </aside>
 
-    <h1 class="hero-name">
-      AMAL
-      <span>GUESMI</span>
-    </h1>
+    <aside class="explorer-pane">
+      <div class="pane-label">Explorer</div>
+      <div class="workspace-title">AMAL_PORTFOLIO</div>
+      <a href="#about" class="file-row active">about.amal.ts</a>
+      <a href="#skills" class="file-row">skills.json</a>
+      <a href="#projects" class="file-row">projects.md</a>
+      <a href="#experience" class="file-row">experience.log</a>
+      <a href="#contact" class="file-row">contact.http</a>
+    </aside>
 
-    <div class="hero-role-pill">
-      <svg class="hero-ng-logo" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 2 2 7l1.5 13L12 22l8.5-2L22 7z" fill="#dd0031" />
-        <path d="M12 2v20M2 7l10 3 10-3" stroke="#fff" stroke-width="1.5" opacity=".4" />
-        <path d="M8 16l2-4h4l2 4" stroke="#fff" stroke-width="1.2" />
-      </svg>
-      <span>Angular Expert · Full Stack Developer · AI Integration</span>
-    </div>
+    <main class="editor-pane">
+      <div class="editor-tabs">
+        <span class="tab active">amal-guesmi.ts</span>
+        <span class="tab">profile.preview</span>
+      </div>
 
-    <p class="hero-desc">
-      Building <strong>scalable enterprise applications</strong> with Angular, Node.js,
-      Python and AI. Specialized in component architecture, performance optimization,
-      and RESTful APIs. Based in <strong>Tunis, Tunisia</strong>.
-    </p>
-
-    <div class="hero-actions">
-      <a href="#projects" class="btn-red">View Projects</a>
-      <a href="#contact" class="btn-outline">Get in Touch</a>
-    </div>
-  </div>
-
-  <div class="hero-right">
-    <div class="perspective-container">
-      <div class="card-3d" id="card3d">
-        <div class="code-window">
-          <div class="code-header">
-            <span class="code-dot r"></span>
-            <span class="code-dot y"></span>
-            <span class="code-dot g"></span>
-            <span class="code-filename">developer.component.ts</span>
+      <div class="editor-grid">
+        <div class="code-hero">
+          <div class="hero-eyebrow"><span class="dot-blink"></span> Available for opportunities</div>
+          <h1 class="hero-name">
+            Amal
+            <span>Guesmi</span>
+          </h1>
+          <div class="hero-role-pill">
+            <span>Full Stack Developer · Angular · Node.js · Python · AI</span>
           </div>
-          <pre><span class="kw">&#64;Component</span>({{ '{' }}
-  <span class="prop">selector</span>: <span class="str">'amal-guesmi'</span>,
-  <span class="prop">template</span>: <span class="str">'Angular Expert'</span>
-{{ '}' }})
-<span class="kw">export class</span> <span class="fn">DeveloperComponent</span> {{ '{' }}
-  <span class="prop">name</span> = <span class="str">'Amal Guesmi'</span>;
-  <span class="prop">stack</span> = [
-    <span class="str">'Angular'</span>, <span class="str">'Node.js'</span>,
-    <span class="str">'Python'</span>, <span class="str">'AI/ML'</span>
-  ];
-  <span class="prop">available</span> = <span class="ng">true</span>;
-{{ '}' }}</pre>
-        </div>
-
-        <div class="card-3d-stats">
-          <div class="mini-stat">
-            <div class="mini-stat-num">4+</div>
-            <div class="mini-stat-label">Yrs Exp</div>
-          </div>
-          <div class="mini-stat">
-            <div class="mini-stat-num">8+</div>
-            <div class="mini-stat-label">Projects</div>
-          </div>
-          <div class="mini-stat">
-            <div class="mini-stat-num">3</div>
-            <div class="mini-stat-label">Langs</div>
+          <p class="hero-desc">
+            I build <strong>scalable web applications</strong> with clean architecture,
+            practical APIs, intelligent features, and polished user interfaces.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn-red">Run Projects</a>
+            <a href="#contact" class="btn-outline">Open Contact</a>
           </div>
         </div>
 
-        <div class="floating-chips">
-          <span class="chip hot">Angular</span>
-          <span class="chip hot">TypeScript</span>
-          <span class="chip">Node.js</span>
-          <span class="chip">Python</span>
-          <span class="chip">Docker</span>
-          <span class="chip">OpenAI</span>
-          <span class="chip">MySQL</span>
-          <span class="chip">MongoDB</span>
+        <div class="profile-preview">
+          <div class="profile-toolbar">
+            <span>profile.preview</span>
+            <span class="status-dot">online</span>
+          </div>
+          <div class="photo-frame">
+            <img src="im.png" alt="Amal Guesmi" />
+          </div>
+          <div class="profile-meta">
+            <strong>Amal Guesmi</strong>
+            <span>Full Stack Developer</span>
+          </div>
+          <div class="profile-tags">
+            <span>Angular</span>
+            <span>APIs</span>
+            <span>AI</span>
+          </div>
         </div>
       </div>
-    </div>
+
+      <div class="terminal-panel">
+        <div class="terminal-tabs">
+          <span class="active">TERMINAL</span>
+          <span>OUTPUT</span>
+          <span>PROBLEMS</span>
+        </div>
+        <p><span>$</span> npm run portfolio -- --brand=vscode</p>
+        <p class="terminal-ok">Compiled successfully. Ready for opportunities.</p>
+      </div>
+    </main>
   </div>
 
-  <div class="scroll-cue">
-    <div class="scroll-line"></div>
-    Scroll to explore
+  <div class="vs-statusbar">
+    <span>main</span>
+    <span>TypeScript</span>
+    <span>Angular</span>
+    <span>Tunis, Tunisia</span>
   </div>
 </section>
 

@@ -246,7 +246,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     }
 
     this.cursor.style.transform = active ? 'translate(-50%,-50%) scale(2.5)' : 'translate(-50%,-50%) scale(1)';
-    this.cursor.style.background = active ? 'rgba(221,0,49,0.45)' : 'var(--ng)';
+    this.cursor.style.background = active ? 'rgba(0,122,204,0.55)' : 'var(--ng)';
     this.ring.style.width = active ? '60px' : '36px';
     this.ring.style.height = active ? '60px' : '36px';
   }
