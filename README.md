@@ -1,59 +1,59 @@
 # Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.1.3.
+A personal portfolio website built with Angular. This project showcases professional experience, technical skills, projects, and contact information with a modern responsive layout.
 
-## Development server
+## Project structure
 
-To start a local development server, run:
+- `src/app/` — main application code
+- `src/app/header/` — site header and navigation
+- `src/app/footer/` — footer and contact links
+- `src/app/home/` — home section with featured content
+- `src/app/projects/` — portfolio project cards
+- `src/app/resume/` — resume and experience details
+- `src/app/contact/` — contact form and email link
 
-```bash
-ng serve
-```
+## Prerequisites
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Node.js 18+ or compatible version
+- npm
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Install dependencies
 
 ```bash
-ng generate --help
+npm install
 ```
 
-## Building
-
-To build the project run:
+## Run locally
 
 ```bash
-ng build
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Then open `http://localhost:4200/` in your browser.
 
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Build for production
 
 ```bash
-ng test
+npm run build
 ```
 
-## Running end-to-end tests
+The production output is written to the `dist/` directory.
 
-For end-to-end (e2e) testing, run:
+## Testing
+
+If the project includes tests, run:
 
 ```bash
-ng e2e
+npm test
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## Notes
 
-## Additional Resources
+- The app uses Angular standalone components.
+- The scroll toggle button updates based on page position.
+- Edit component content under `src/app/` to customize sections.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Resources
+
+- [Angular official documentation](https://angular.io/)
+- [Angular CLI documentation](https://angular.io/cli)
