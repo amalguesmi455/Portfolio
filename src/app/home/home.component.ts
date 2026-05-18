@@ -2,6 +2,25 @@ import { AfterViewInit, Component, HostListener, inject, OnDestroy } from '@angu
 import { CommonModule } from '@angular/common';
 import { CommandItem, WorkspaceFile, WorkspaceService } from '../workspace.service';
 
+type HomeProject = {
+  id: string;
+  num: string;
+  name: string;
+  icon: string;
+  status: string;
+  repoHref: string;
+  githubHref?: string;
+  gitlabHref?: string;
+  frontendHref?: string;
+  backendHref?: string;
+  repoLabel: string;
+  repoType: 'github' | 'gitlab';
+  photos: string[];
+  stack: string[];
+  description: string;
+  details: string[];
+};
+
 @Component({
   selector: 'app-home',
   imports: [CommonModule],
@@ -13,6 +32,10 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   activeSkill = 'frontend';
   isMessageSent = false;
   isSending = false;
+  projectPage = 1;
+  readonly projectsPerPage = 2;
+  expandedProjectName = '';
+  selectedProjectPhoto: Record<string, number> = {};
 
   techDock = [
     { id: 'angular', icon: 'A', name: 'Angular', system: 'frontend', label: 'Component architecture' },
@@ -133,56 +156,120 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     }
   ];
 
-  projects = [
+  projects: HomeProject[] = [
     {
+      id: 'caloria',
       num: '01',
-      name: 'CineMood',
-      icon: 'CM',
-      status: 'optimized',
-      repoHref: 'https://github.com/amalguesmi455/CineMood.git',
-      screenshot: 'assets/screenshots/cinemood.png',
-      stack: ['Angular', 'TMDB API', 'Emotion AI'],
-      description: 'Mood-based movie recommendation platform with a modern responsive Angular interface and TMDB API integration.'
+      name: 'CalorIA',
+      icon: 'CA',
+      status: 'in-progress',
+      repoHref: 'https://gitlab.com/bbenamor.amira/caloria-frontend',
+      githubHref: '',
+      gitlabHref: '',
+      frontendHref: 'https://gitlab.com/bbenamor.amira/caloria-frontend',
+      backendHref: 'https://gitlab.com/bbenamor.amira/calorIA',
+      repoLabel: 'GitLab',
+      repoType: 'gitlab',
+      photos: ['caloria.png', 'caloria_login.png', 'caloria_register.png', 'caloria_patient.png', 'caloria_patient_scan.png'],
+      stack: ['Angular', 'Backend API', 'AI', 'Nutrition'],
+      description: 'AI-powered nutrition platform combining medical expertise and AI to offer personalised calorie tracking, food scanning, and guided health workflows.',
+      details: ['AI-powered food scan with nutritional breakdown', 'Patient dashboard with body metrics and calendar', 'Login, registration, and role-based flows (Patient / Nutritionist)']
     },
     {
+      id: 'artia',
       num: '02',
+      name: 'ArtIA',
+      icon: 'AI',
+      status: 'optimized',
+      repoHref: 'https://github.com/amalguesmi455',
+      githubHref: 'https://github.com/amalguesmi455',
+      gitlabHref: 'https://gitlab.com/',
+      repoLabel: 'GitHub',
+      repoType: 'github',
+      photos: ['artia1.png', 'artia2.png', 'artia3.png'],
+      stack: ['Angular', 'Node.js', 'MySQL', 'AI/ML'],
+      description: 'Intelligent art platform for artwork analysis, collection management, and AI-assisted discovery.',
+      details: ['AI-powered artwork interpretation', 'Angular dashboard and collection flows', 'REST APIs with Node.js backend']
+    },
+    {
+      id: 'made4you',
+      num: '03',
       name: 'Made4You',
       icon: 'M4',
       status: 'in-progress',
       repoHref: 'https://gitlab.com/youssraarhouma/madeforyoufront.git',
-      screenshot: 'assets/screenshots/made4you.png',
+      githubHref: 'https://github.com/amalguesmi455',
+      gitlabHref: 'https://gitlab.com/youssraarhouma/madeforyoufront.git',
+      repoLabel: 'GitLab',
+      repoType: 'gitlab',
+      photos: ['m4u1.png', 'm4u4.png', 'm4u5.png', 'm4u6.png'],
       stack: ['Angular', 'Node.js', 'MySQL', 'AI Assistant'],
-      description: 'Artisan marketplace with product management, cart, payments, vendor space, and AI recommendations.'
+      description: 'Artisan marketplace with product management, cart, payments, vendor space, and AI recommendations.',
+      details: ['Vendor and customer spaces', 'Marketplace catalog and checkout flow', 'AI assistant for product guidance']
     },
     {
-      num: '03',
-      name: 'Auth App',
-      icon: 'AU',
-      status: 'resolved',
-      repoHref: '#contact',
-      screenshot: 'assets/screenshots/authapp.png',
-      stack: ['PHP', 'MySQL', 'Docker', 'Jenkins'],
-      description: 'Secure authentication application with CI/CD, containerized deployment, and automated builds.'
-    },
-    {
+      id: 'market-dashboard',
       num: '04',
-      name: 'Smart Parking',
-      icon: 'PK',
-      status: 'optimized',
-      repoHref: '#contact',
-      screenshot: 'assets/screenshots/smartparking.png',
-      stack: ['Node.js', 'MySQL', 'Docker', 'Git'],
-      description: 'Parking management system with REST API architecture, MySQL database, and Docker deployment.'
+      name: 'Market Dashboard',
+      icon: 'MK',
+      status: 'resolved',
+      repoHref: 'https://github.com/amalguesmi455',
+      githubHref: 'https://github.com/amalguesmi455',
+      gitlabHref: 'https://gitlab.com/',
+      repoLabel: 'GitHub',
+      repoType: 'github',
+      photos: ['market1.png', 'market2.png', 'market3.png', 'market4.png'],
+      stack: ['Angular', 'Charts', 'REST APIs', 'MySQL'],
+      description: 'Administrative marketplace interface with analytics, product monitoring, and operational views.',
+      details: ['Dashboard-oriented UI', 'Product and activity tracking', 'Responsive data presentation']
     },
     {
+      id: 'cinemood',
       num: '05',
-      name: 'Task Manager',
-      icon: 'TM',
+      name: 'CineMood',
+      icon: 'CM',
+      status: 'optimized',
+      repoHref: 'https://github.com/amalguesmi455/CineMood.git',
+      githubHref: 'https://github.com/amalguesmi455/CineMood.git',
+      gitlabHref: 'https://gitlab.com/',
+      repoLabel: 'GitHub',
+      repoType: 'github',
+      photos: ['cineMood.png', 'cineMood2.png', 'cineMood3.png', 'cineMood4.png'],
+      stack: ['Angular', 'TMDB API', 'Emotion AI'],
+      description: 'Mood-based movie recommendation platform with a modern responsive Angular interface and TMDB API integration.',
+      details: ['Mood-driven recommendation flow', 'External movie API integration', 'Responsive Angular experience']
+    },
+    {
+      id: 'synergologie',
+      num: '06',
+      name: 'Synergologie',
+      icon: 'CV',
       status: 'resolved',
-      repoHref: '#contact',
-      screenshot: 'assets/screenshots/taskmanager.png',
-      stack: ['Python', 'MySQL', 'Docker', 'Git'],
-      description: 'Task management application with authentication, search, CRUD functionality, and Docker support.'
+      repoHref: 'https://gitlab.com/',
+      githubHref: 'https://github.com/amalguesmi455',
+      gitlabHref: 'https://gitlab.com/',
+      repoLabel: 'GitLab',
+      repoType: 'gitlab',
+      photos: ['synergologie.png'],
+      stack: ['Python', 'Mediapipe', 'Computer Vision', 'UML'],
+      description: 'Micromovement analysis module using body landmarks and computer vision workflows.',
+      details: ['Landmark extraction pipeline', 'Movement interpretation backend', 'Research-oriented analysis logic']
+    },
+    {
+      id: 'job-ai',
+      num: '07',
+      name: 'Job AI',
+      icon: 'JA',
+      status: 'prototype',
+      repoHref: 'https://github.com/amalguesmi455',
+      githubHref: 'https://github.com/amalguesmi455',
+      gitlabHref: 'https://gitlab.com/',
+      repoLabel: 'GitHub',
+      repoType: 'github',
+      photos: ['jobai1.png'],
+      stack: ['AI', 'Angular', 'Automation', 'APIs'],
+      description: 'AI-oriented job workflow concept for matching, analysis, and assisted candidate review.',
+      details: ['AI-assisted matching logic', 'Clean candidate workflow screens', 'Built around practical automation']
     }
   ];
 
@@ -191,6 +278,19 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     { name: 'French', level: 'B2', width: 70 },
     { name: 'English', level: 'B1', width: 45 }
   ];
+
+  get totalProjectPages(): number {
+    return Math.ceil(this.projects.length / this.projectsPerPage);
+  }
+
+  get projectPages(): number[] {
+    return Array.from({ length: this.totalProjectPages }, (_, index) => index + 1);
+  }
+
+  get paginatedProjects() {
+    const start = (this.projectPage - 1) * this.projectsPerPage;
+    return this.projects.slice(start, start + this.projectsPerPage);
+  }
 
   private cursor?: HTMLElement | null;
   private ring?: HTMLElement | null;
@@ -228,8 +328,41 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     this.workspace.log('DEBUG', `${skill.name} dependency inspected`, skill.tag);
   }
 
-  inspectProject(project: { name: string; status: string }): void {
-    this.workspace.log('INFO', `Project module focused: ${project.name}`, project.status);
+  inspectProject(project: { name: string }): void {
+    this.workspace.log('INFO', `Project module focused: ${project.name}`, 'projects.md');
+  }
+
+  setProjectPage(page: number): void {
+    this.projectPage = Math.min(Math.max(page, 1), this.totalProjectPages);
+    this.expandedProjectName = '';
+    this.workspace.log('INFO', `Projects page ${this.projectPage} selected`, 'projects.md');
+  }
+
+  toggleProjectDetails(projectId: string, event?: Event): void {
+    event?.stopPropagation();
+    this.expandedProjectName = this.expandedProjectName === projectId ? '' : projectId;
+    this.workspace.log('DEBUG', `Project details toggled: ${projectId}`, 'projects.md');
+  }
+
+  isProjectExpanded(projectId: string): boolean {
+    return this.expandedProjectName === projectId;
+  }
+
+  getProjectPhoto(project: { name: string; photos?: string[]; screenshot?: string }): string {
+    return project.photos?.[this.getSelectedProjectPhotoIndex(project.name)] ?? project.screenshot ?? '';
+  }
+
+  getSelectedProjectPhotoIndex(projectName: string): number {
+    return this.selectedProjectPhoto[projectName] ?? 0;
+  }
+
+  selectProjectPhoto(projectName: string, photoIndex: number): void {
+    this.selectedProjectPhoto[projectName] = photoIndex;
+    this.workspace.log('DEBUG', `Project photo selected: ${projectName} #${photoIndex + 1}`, 'projects.md');
+  }
+
+  getCarouselDuration(photoCount: number): string {
+    return `${Math.max(photoCount, 1) * 2.8}s`;
   }
 
   getIconClass(name: string): string {

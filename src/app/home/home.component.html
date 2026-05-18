@@ -298,69 +298,121 @@
   </div>
 
   <div class="projects-list">
-    <div
-      class="project-row reveal ide-tooltip"
-      *ngFor="let project of projects"
-      [attr.data-tooltip]="'Status: ' + project.status"
+    <article
+      class="project-row"
+      *ngFor="let project of paginatedProjects"
+      [class.expanded]="isProjectExpanded(project.id)"
       (mouseenter)="inspectProject(project)"
     >
-      <!-- Number watermark -->
       <div class="project-row-num">{{ project.num }}</div>
 
-      <!-- Screenshot thumbnail -->
       <div class="project-thumb">
-        <img
-          *ngIf="project.screenshot"
-          [src]="project.screenshot"
-          [alt]="project.name + ' screenshot'"
-          class="project-screenshot"
-        />
-        <div *ngIf="!project.screenshot" class="project-thumb-placeholder">
-          <span>{{ project.icon }}</span>
+        <div
+          *ngIf="project.photos.length; else projectPlaceholder"
+          class="project-carousel-track"
+          [style.--slide-count]="project.photos.length"
+          [style.--selected-index]="getSelectedProjectPhotoIndex(project.name)"
+          [style.--carousel-duration]="getCarouselDuration(project.photos.length)"
+        >
+          <img
+            *ngFor="let photo of project.photos; let photoIndex = index"
+            [src]="photo"
+            [alt]="project.name + ' screenshot ' + (photoIndex + 1)"
+            class="project-screenshot"
+          />
+        </div>
+        <ng-template #projectPlaceholder>
+          <div class="project-thumb-placeholder">
+            <span>{{ project.icon }}</span>
+          </div>
+        </ng-template>
+        <div class="project-image-shade" aria-hidden="true"></div>
+        <div class="project-photo-tabs" *ngIf="project.photos.length > 1" aria-label="Project photos">
+          <button
+            type="button"
+            *ngFor="let photo of project.photos; let photoIndex = index"
+            [class.active]="getSelectedProjectPhotoIndex(project.name) === photoIndex"
+            (click)="selectProjectPhoto(project.name, photoIndex)"
+            [attr.aria-label]="'Show photo ' + (photoIndex + 1) + ' for ' + project.name"
+          >
+            {{ photoIndex + 1 }}
+          </button>
         </div>
       </div>
 
-      <!-- Main info -->
       <div class="project-info">
         <div class="project-title-row">
+          <i
+            class="project-brand-icon fa-brands"
+            [ngClass]="project.repoType === 'github' ? 'fa-github github' : 'fa-gitlab gitlab'"
+            [attr.aria-label]="project.repoLabel"
+          ></i>
           <h3 class="project-name">{{ project.name }}</h3>
-          <span class="project-status">{{ project.status }}</span>
-          <div class="project-stack-inline">
-            <span class="stack-chip" *ngFor="let tag of project.stack">{{ tag }}</span>
-          </div>
         </div>
-        <p class="project-desc-short">{{ project.description }}</p>
+        <div class="project-stack-inline">
+          <span class="stack-chip" *ngFor="let tag of project.stack">{{ tag }}</span>
+        </div>
+        <div class="project-more-panel" *ngIf="isProjectExpanded(project.id)">
+          <p class="project-desc-short">{{ project.description }}</p>
+          <ul class="project-details">
+            <li *ngFor="let detail of project.details">{{ detail }}</li>
+          </ul>
+        </div>
       </div>
 
-      <!-- Action links -->
       <div class="project-links">
         <a
-          *ngIf="project.repoHref && project.repoHref !== '#contact'"
-          [href]="project.repoHref"
+          [href]="project.githubHref"
           target="_blank"
           rel="noreferrer"
-          class="project-link-btn repo"
-          title="View repository"
+          class="project-icon-btn github"
+          title="Open GitHub repository"
           (click)="$event.stopPropagation()"
+          aria-label="Open GitHub repository"
         >
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-          </svg>
-          Repo
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
         </a>
         <a
-          *ngIf="!project.repoHref || project.repoHref === '#contact'"
-          href="#contact"
-          class="project-link-btn contact"
-          title="Contact for access"
+          [href]="project.gitlabHref"
+          target="_blank"
+          rel="noreferrer"
+          class="project-icon-btn gitlab"
+          title="Open GitLab repository"
           (click)="$event.stopPropagation()"
+          aria-label="Open GitLab repository"
         >
-          Contact
+          <i class="fa-brands fa-gitlab" aria-hidden="true"></i>
         </a>
+        <button
+          type="button"
+          class="project-more-btn"
+          (click)="toggleProjectDetails(project.id, $event)"
+          [attr.aria-expanded]="isProjectExpanded(project.id)"
+        >
+          {{ isProjectExpanded(project.id) ? 'Hide Info' : 'Show More' }}
+        </button>
       </div>
 
       <div class="project-arrow">-&gt;</div>
-    </div>
+    </article>
+  </div>
+
+  <div class="project-pagination" aria-label="Project pagination">
+    <button type="button" (click)="setProjectPage(projectPage - 1)" [disabled]="projectPage === 1">
+      Prev
+    </button>
+    <button
+      type="button"
+      *ngFor="let page of projectPages"
+      [class.active]="projectPage === page"
+      (click)="setProjectPage(page)"
+      [attr.aria-current]="projectPage === page ? 'page' : null"
+    >
+      {{ page }}
+    </button>
+    <button type="button" (click)="setProjectPage(projectPage + 1)" [disabled]="projectPage === totalProjectPages">
+      Next
+    </button>
   </div>
 </section>
 

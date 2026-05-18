@@ -9,24 +9,135 @@
   </div>
 
   <div class="projects-grid">
-    <article *ngFor="let project of projects; let i = index" class="project-card">
+    <article
+      *ngFor="let project of paginatedProjects; let i = index"
+      class="project-card"
+      [class.expanded]="isProjectExpanded(project.id)"
+    >
       <div class="project-image">
-        <img [src]="project.image" [alt]="project.title" />
-        <span class="project-index">0{{ i + 1 }}</span>
+        <div
+          *ngIf="project.images.length; else projectImagePlaceholder"
+          class="project-carousel-track"
+          [style.--slide-count]="project.images.length"
+          [style.--selected-index]="getSelectedProjectPhotoIndex(project.title)"
+          [style.--carousel-duration]="getCarouselDuration(project.images.length)"
+        >
+          <img
+            *ngFor="let image of project.images; let photoIndex = index"
+            [src]="image"
+            [alt]="project.title + ' screenshot ' + (photoIndex + 1)"
+          />
+        </div>
+        <ng-template #projectImagePlaceholder>
+          <div class="project-image-placeholder">
+            <span>{{ project.icon }}</span>
+          </div>
+        </ng-template>
+        <div class="project-image-shade" aria-hidden="true"></div>
+        <span class="project-index">0{{ (projectPage - 1) * projectsPerPage + i + 1 }}</span>
+        <div class="project-photo-tabs" *ngIf="project.images.length > 1" aria-label="Project photos">
+          <button
+            type="button"
+            *ngFor="let image of project.images; let photoIndex = index"
+            [class.active]="getSelectedProjectPhotoIndex(project.title) === photoIndex"
+            (click)="selectProjectPhoto(project.title, photoIndex)"
+            [attr.aria-label]="'Show photo ' + (photoIndex + 1) + ' for ' + project.title"
+          >
+            {{ photoIndex + 1 }}
+          </button>
+        </div>
       </div>
       <div class="project-content">
         <div>
-          <h2>{{ project.title }}</h2>
-          <p>{{ project.description }}</p>
+          <h2>
+            <i
+              class="project-brand-icon fa-brands"
+              [ngClass]="project.repositoryType === 'github' ? 'fa-github github' : 'fa-gitlab gitlab'"
+              [attr.aria-label]="project.repositoryLabel"
+            ></i>
+            {{ project.title }}
+          </h2>
         </div>
         <div class="project-tags">
           <span *ngFor="let tech of project.technologies">{{ tech }}</span>
         </div>
-        <a [href]="project.github" target="_blank" rel="noreferrer" class="project-link">
-          Repository
-          <span aria-hidden="true">-&gt;</span>
-        </a>
+        <div class="project-more-panel" *ngIf="isProjectExpanded(project.id)">
+          <p>{{ project.description }}</p>
+          <ul class="project-details">
+            <li *ngFor="let detail of project.details">{{ detail }}</li>
+          </ul>
+        </div>
+        <div class="project-hover-actions">
+          <a
+            *ngIf="project.frontendHref"
+            [href]="project.frontendHref"
+            target="_blank"
+            rel="noreferrer"
+            class="project-icon-btn gitlab repo-scope"
+            title="Open frontend repository"
+            aria-label="Open frontend repository"
+          >
+            <i class="fa-brands fa-gitlab" aria-hidden="true"></i>
+            <span>FE</span>
+          </a>
+          <a
+            *ngIf="project.backendHref"
+            [href]="project.backendHref"
+            target="_blank"
+            rel="noreferrer"
+            class="project-icon-btn gitlab repo-scope"
+            title="Open backend repository"
+            aria-label="Open backend repository"
+          >
+            <i class="fa-brands fa-gitlab" aria-hidden="true"></i>
+            <span>BE</span>
+          </a>
+          <a
+            *ngIf="project.githubHref"
+            [href]="project.githubHref"
+            target="_blank"
+            rel="noreferrer"
+            class="project-icon-btn github"
+            title="Open GitHub repository"
+            aria-label="Open GitHub repository"
+          >
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+          </a>
+          <a
+            *ngIf="project.gitlabHref"
+            [href]="project.gitlabHref"
+            target="_blank"
+            rel="noreferrer"
+            class="project-icon-btn gitlab"
+            title="Open GitLab repository"
+            aria-label="Open GitLab repository"
+          >
+            <i class="fa-brands fa-gitlab" aria-hidden="true"></i>
+          </a>
+          <button
+            type="button"
+            class="project-more-btn"
+            (click)="toggleProjectDetails(project.id, $event)"
+            [attr.aria-expanded]="isProjectExpanded(project.id)"
+          >
+            {{ isProjectExpanded(project.id) ? 'Hide Info' : 'Show More' }}
+          </button>
+        </div>
       </div>
     </article>
+  </div>
+
+  <div class="project-pagination" aria-label="Project pagination">
+    <button type="button" (click)="setProjectPage(projectPage - 1)" [disabled]="projectPage === 1">Prev</button>
+    <button
+      type="button"
+      *ngFor="let page of projectPages"
+      [class.active]="projectPage === page"
+      (click)="setProjectPage(page)"
+      [attr.aria-current]="projectPage === page ? 'page' : null"
+    >
+      {{ page }}
+    </button>
+    <button type="button" (click)="setProjectPage(projectPage + 1)" [disabled]="projectPage === totalProjectPages">Next</button>
   </div>
 </section>

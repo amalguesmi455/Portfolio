@@ -64,6 +64,36 @@
   background: var(--surface);
 }
 
+.project-photo-tabs {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.project-photo-tabs button {
+  width: 30px;
+  height: 26px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 4px;
+  background: rgba(6, 8, 16, .72);
+  color: #fff;
+  cursor: pointer;
+  font-family: "DM Mono", monospace;
+  font-size: .68rem;
+  backdrop-filter: blur(8px);
+}
+
+.project-photo-tabs button:hover,
+.project-photo-tabs button.active {
+  border-color: rgba(79, 255, 176, .5);
+  background: rgba(79, 255, 176, .18);
+  color: var(--accent);
+}
+
 .project-image::after {
   content: "";
   position: absolute;
@@ -75,8 +105,23 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
   filter: saturate(0.8) contrast(1.05);
   transition: transform 0.35s ease;
+}
+
+.project-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(180deg, rgba(79, 255, 176, .08), rgba(6, 8, 16, .9)),
+    #1e1e1e;
+  color: var(--accent);
+  font-family: "DM Mono", monospace;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .project-card:hover img {
@@ -96,17 +141,43 @@
 }
 
 .project-content {
-  min-height: 280px;
+  min-height: 0;
   display: flex;
+  gap: 18px;
   flex-direction: column;
   padding: 26px;
 }
 
 .project-content h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0 0 12px;
   color: var(--text);
   font-family: "Syne", sans-serif;
   font-size: 1.45rem;
+}
+
+.project-brand-icon {
+  width: 34px;
+  height: 34px;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 1rem;
+}
+
+.project-brand-icon.github {
+  color: var(--text);
+}
+
+.project-brand-icon.gitlab {
+  color: #fca17d;
+  border-color: rgba(252, 109, 38, 0.26);
+  background: rgba(252, 109, 38, 0.08);
 }
 
 .project-content p {
@@ -115,11 +186,43 @@
   line-height: 1.7;
 }
 
+.project-more-panel {
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.project-details {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-details li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--text);
+  font-size: .9rem;
+  line-height: 1.45;
+}
+
+.project-details li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
 .project-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 24px 0;
+  margin: 0;
 }
 
 .project-tags span {
@@ -133,7 +236,6 @@
 }
 
 .project-link {
-  margin-top: auto;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -146,6 +248,59 @@
   text-decoration: none;
 }
 
+.project-more-btn {
+  width: fit-content;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--text);
+  cursor: pointer;
+  padding: 10px 13px;
+  font-family: "DM Mono", monospace;
+  font-size: .72rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.project-more-btn:hover,
+.project-more-btn[aria-expanded="true"] {
+  border-color: rgba(79, 255, 176, 0.36);
+  color: var(--accent);
+}
+
+.project-pagination {
+  max-width: 1220px;
+  margin: 28px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.project-pagination button {
+  min-width: 40px;
+  min-height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--muted);
+  cursor: pointer;
+  font-family: "DM Mono", monospace;
+  font-size: .72rem;
+  text-transform: uppercase;
+}
+
+.project-pagination button:hover:not(:disabled),
+.project-pagination button.active {
+  border-color: rgba(79, 255, 176, 0.36);
+  color: var(--accent);
+}
+
+.project-pagination button:disabled {
+  cursor: default;
+  opacity: .45;
+}
+
 @media (max-width: 820px) {
   .projects-grid {
     grid-template-columns: 1fr;
@@ -156,4 +311,253 @@
   .project-image {
     height: 220px;
   }
+}
+
+.project-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.project-carousel-track {
+  --slide-count: 1;
+  --selected-index: 0;
+  --carousel-duration: 8s;
+  width: calc(var(--slide-count) * 100%);
+  height: 100%;
+  display: flex;
+  transform: translateX(calc(var(--selected-index) * -100% / var(--slide-count)));
+  transition: transform .5s ease;
+}
+
+.project-carousel-track img {
+  flex: 0 0 calc(100% / var(--slide-count));
+  width: calc(100% / var(--slide-count));
+}
+
+.project-card:hover .project-carousel-track,
+.project-card:focus-within .project-carousel-track {
+  animation: projectAutoScroll var(--carousel-duration) ease-in-out infinite alternate;
+}
+
+.project-image-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(6, 8, 16, 0) 35%, rgba(6, 8, 16, .76)),
+    linear-gradient(90deg, rgba(6, 8, 16, .32), rgba(6, 8, 16, 0) 48%);
+}
+
+.project-card:hover .project-content h2,
+.project-card:hover .project-tags,
+.project-card:focus-within .project-content h2,
+.project-card:focus-within .project-tags {
+  filter: none;
+  opacity: 1;
+}
+
+.project-image,
+.project-content h2,
+.project-tags,
+.project-more-panel {
+  transition: filter .25s ease, opacity .25s ease;
+}
+
+.project-card.expanded .project-content h2,
+.project-card.expanded .project-tags,
+.project-card.expanded .project-more-panel {
+  filter: none;
+  opacity: 1;
+}
+
+.project-card.expanded .project-more-panel {
+  position: relative;
+  z-index: 6;
+  padding: 16px;
+  border: 1px solid rgba(79, 255, 176, .22);
+  border-radius: 8px;
+  background: rgba(12, 16, 20, .9);
+  border-color: rgba(79, 255, 176, .22);
+}
+
+.project-photo-tabs button {
+  width: 24px;
+  height: 7px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 999px;
+  font-size: 0;
+}
+
+.project-hover-actions {
+  position: static;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 8px;
+  background: rgba(6, 8, 16, .46);
+  box-shadow: 0 22px 54px rgba(0,0,0,.36);
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  backdrop-filter: blur(8px);
+  transition: opacity .22s ease, transform .22s ease;
+}
+
+.project-card:hover .project-hover-actions,
+.project-card:focus-within .project-hover-actions {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.project-card.expanded .project-hover-actions {
+  position: static;
+  justify-content: flex-start;
+  width: fit-content;
+  margin-top: 2px;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.project-card.expanded:hover .project-hover-actions,
+.project-card.expanded:focus-within .project-hover-actions {
+  transform: none;
+}
+
+.project-icon-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 8px;
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  font-size: 1.15rem;
+  text-decoration: none;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease, color .18s ease;
+}
+
+.project-icon-btn:hover,
+.project-icon-btn:focus-visible {
+  outline: 0;
+  transform: translateY(-2px);
+}
+
+.project-icon-btn.github:hover,
+.project-icon-btn.github:focus-visible {
+  border-color: rgba(79, 255, 176, .5);
+  background: rgba(79, 255, 176, .16);
+  color: var(--accent);
+}
+
+.project-icon-btn.gitlab:hover,
+.project-icon-btn.gitlab:focus-visible {
+  border-color: rgba(252, 109, 38, .58);
+  background: rgba(252, 109, 38, .18);
+  color: #fca17d;
+}
+
+.project-icon-btn.repo-scope {
+  width: auto;
+  grid-auto-flow: column;
+  gap: 7px;
+  padding: 0 10px;
+  font-family: "DM Mono", monospace;
+  font-size: .7rem;
+}
+
+.project-hover-actions .project-more-btn {
+  min-width: 108px;
+  min-height: 44px;
+  border-radius: 8px;
+  background: rgba(79, 255, 176, .12);
+}
+
+@keyframes projectAutoScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc((var(--slide-count) - 1) * -100% / var(--slide-count)));
+  }
+}
+
+@media (hover: none) {
+  .project-hover-actions {
+    position: static;
+    margin-top: auto;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+
+  .project-card:hover .project-content h2,
+  .project-card:hover .project-tags,
+  .project-card:hover .project-more-panel {
+    filter: none;
+    opacity: 1;
+  }
+}
+
+.projects-grid {
+  align-items: start;
+}
+
+.project-card {
+  align-self: start;
+  background: #252526;
+  border-color: rgba(255,255,255,.1);
+  border-radius: 8px;
+  box-shadow: 0 18px 48px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.03);
+}
+
+.project-card.expanded {
+  border-color: rgba(79,255,176,.42);
+  box-shadow: 0 18px 48px rgba(0,0,0,.28), inset 0 2px 0 var(--accent);
+}
+
+.project-content {
+  padding: 20px;
+}
+
+.project-content h2 {
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+.project-more-panel,
+.project-card.expanded .project-more-panel {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid rgba(79,255,176,.18);
+  border-radius: 6px;
+  background: #1e1e1e;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.project-hover-actions,
+.project-card.expanded .project-hover-actions {
+  position: static;
+  width: auto;
+  justify-content: flex-start;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 6px;
+  background: #1e1e1e;
+  box-shadow: none;
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  backdrop-filter: none;
 }
